@@ -1,4 +1,11 @@
-import BmiCalculator from '@/components/bmi-calculator';
+"use client";
+
+import dynamic from 'next/dynamic';
+
+const BmiCalculator = dynamic(() => import('@/components/bmi-calculator'), {
+  ssr: false,
+  loading: () => <div className="w-full h-96 bg-muted rounded-lg animate-pulse" />,
+});
 
 export default function Home() {
   return (
